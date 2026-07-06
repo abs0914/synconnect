@@ -1,0 +1,189 @@
+/* SyncConnect Business Dialer — dashboard theme (PVO SyncConnect branding) */
+:root {
+  --primary: #15479c;      /* PVO royal blue */
+  --primary-dark: #0c2b5e;
+  --primary-hover: #1c56ba;
+  --gold: #ffb60a;         /* SyncConnect gold */
+  --brand-red: #e1262d;    /* logo icon red */
+  --accent: #16a34a;       /* green = connected */
+  --warning: #ea720b;
+  --error: #dc2626;
+  --bg: #f3f5f8;
+  --panel: #ffffff;
+  --border: #dde3ea;
+  --text: #1c2530;
+  --muted: #6b7684;
+}
+
+/* ---- Branding ---- */
+.brand-icon { width: 22px; height: 22px; color: var(--brand-red); vertical-align: -4px; margin-right: 6px; }
+.brand-pvo { font-weight: 800; letter-spacing: .02em; }
+.brand-name { font-weight: 800; color: var(--gold); letter-spacing: .02em; }
+.brand-sub { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 6px; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg); color: var(--text); font-size: 15px;
+}
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 13px; }
+a { color: var(--primary-hover); }
+
+h1 { font-size: 24px; margin-bottom: 18px; }
+h2 { font-size: 17px; margin: 14px 0 10px; }
+h3 { font-size: 14px; margin: 16px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+
+label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; }
+input, textarea, select {
+  width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px;
+  font-size: 15px; font-family: inherit; background: #fff; color: var(--text);
+}
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--primary-hover); border-color: transparent; }
+
+/* Buttons */
+.btn {
+  display: inline-block; padding: 9px 18px; border: 1px solid transparent; border-radius: 8px;
+  background: #e8ecf1; color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.btn:hover { filter: brightness(.96); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); filter: none; }
+.btn-call { background: var(--accent); color: #fff; flex: 1; font-size: 16px; }
+.btn-danger { background: var(--error); color: #fff; }
+.btn-ghost { background: transparent; border-color: var(--border); }
+.btn-sm { padding: 6px 12px; font-size: 13px; }
+.btn-block { width: 100%; margin-top: 14px; }
+
+/* ---- Auth ---- */
+.auth-screen {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+}
+.auth-card { background: #fff; padding: 34px; border-radius: 14px; width: 380px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.auth-logo { font-size: 21px; color: var(--primary); margin-bottom: 20px; }
+.auth-switch { margin-top: 14px; font-size: 13px; color: var(--muted); }
+.form-error { color: var(--error); font-size: 13px; min-height: 18px; margin-top: 8px; }
+
+/* ---- Layout ---- */
+.app { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 230px; background: var(--primary); color: #cdd8e6; display: flex; flex-direction: column;
+  position: sticky; top: 0; height: 100vh; flex-shrink: 0;
+}
+.sidebar-logo { font-size: 17px; color: #fff; padding: 20px 14px; white-space: nowrap; }
+.sidebar-logo .brand-pvo { color: #fff; }
+.sidebar nav { flex: 1; }
+.nav-link {
+  display: block; padding: 11px 18px; color: #cdd8e6; text-decoration: none; font-size: 14.5px;
+  border-left: 3px solid transparent;
+}
+.nav-link:hover { background: rgba(255,255,255,.06); color: #fff; }
+.nav-link.active { background: rgba(255,255,255,.1); color: #fff; border-left-color: var(--gold); }
+.sidebar-footer { padding: 14px 18px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; }
+.user-line { margin: 8px 0; color: #9fb0c4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conn-badge { display: flex; align-items: center; gap: 7px; font-weight: 600; color: #fff; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.dot-green { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+.dot-red { background: var(--error); }
+.dot-orange { background: var(--warning); }
+
+.main { flex: 1; padding: 26px 30px; max-width: 1200px; }
+.page { animation: fade .15s ease-in; }
+@keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+
+/* ---- Cards / panels ---- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 22px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.card-label { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.card-value { font-size: 28px; font-weight: 700; margin-top: 6px; }
+.card-value-sm { font-size: 15px; font-weight: 600; }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; }
+
+.activity-list { list-style: none; }
+.activity-list li { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; display: flex; justify-content: space-between; gap: 12px; }
+.activity-list li:last-child { border-bottom: none; }
+.activity-list .time { color: var(--muted); white-space: nowrap; font-size: 12.5px; }
+
+/* ---- Pairing ---- */
+.pair-panel { display: flex; gap: 30px; flex-wrap: wrap; }
+.pair-left { flex: 1; min-width: 280px; }
+.pair-steps { margin: 12px 0 18px 20px; line-height: 1.9; font-size: 14px; }
+.instructions { font-size: 15px; }
+.qr-box {
+  width: 260px; height: 260px; border: 2px dashed var(--border); border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; background: #fff;
+}
+.qr-box img { width: 240px; height: 240px; image-rendering: pixelated; }
+.qr-expiry { text-align: center; margin-top: 8px; font-size: 13px; color: var(--muted); }
+.pair-status { margin-top: 16px; font-weight: 600; min-height: 22px; }
+.pair-status.ok { color: var(--accent); }
+.pair-status.warn { color: var(--warning); }
+
+/* ---- Dialer ---- */
+.phone-layout { display: grid; grid-template-columns: 330px 1fr; gap: 18px; align-items: start; }
+.dial-input { font-size: 22px; text-align: center; letter-spacing: .05em; margin-bottom: 12px; }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.keypad button {
+  padding: 16px 0; font-size: 20px; font-weight: 600; border: 1px solid var(--border);
+  border-radius: 10px; background: #f7f9fb; cursor: pointer;
+}
+.keypad button:hover { background: #e8ecf1; }
+.dial-actions { display: flex; gap: 8px; margin-top: 12px; }
+.call-status { min-height: 22px; margin-top: 10px; font-size: 13.5px; font-weight: 600; }
+.call-status.ok { color: var(--accent); }
+.call-status.err { color: var(--error); }
+.call-status.warn { color: var(--warning); }
+.mini-list { list-style: none; font-size: 13.5px; }
+.mini-list li { padding: 7px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 8px; }
+.mini-list li:last-child { border-bottom: none; }
+
+/* ---- Tables ---- */
+.table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.table th { text-align: left; padding: 9px 10px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; border-bottom: 2px solid var(--border); }
+.table td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
+.table tr:hover td { background: #f7f9fb; }
+.filters { display: flex; gap: 8px; margin: 10px 0 14px; flex-wrap: wrap; }
+.filters select, .filters input { width: auto; flex: 1; min-width: 120px; font-size: 13.5px; padding: 7px 10px; }
+
+.badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.badge-green { background: #e5f7ec; color: var(--accent); }
+.badge-red { background: #fdeaea; color: var(--error); }
+.badge-orange { background: #fdf0e3; color: var(--warning); }
+.badge-gray { background: #eef1f5; color: var(--muted); }
+
+/* ---- SMS ---- */
+.sms-layout { display: grid; grid-template-columns: 380px 1fr; gap: 18px; align-items: start; }
+.char-counter { text-align: right; font-size: 12.5px; color: var(--muted); margin: 6px 0 12px; }
+.tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--border); margin-bottom: 6px; }
+.tab { padding: 9px 18px; background: none; border: none; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; }
+.tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+.sms-list { list-style: none; }
+.sms-list li { padding: 11px 4px; border-bottom: 1px solid var(--border); }
+.sms-list .sms-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 3px; }
+.sms-list .sms-from { font-weight: 700; }
+.sms-list .unread .sms-from::before { content: "●"; color: var(--primary-hover); margin-right: 6px; font-size: 10px; }
+.sms-list .sms-body { font-size: 13.5px; color: #38424e; white-space: pre-wrap; word-break: break-word; }
+
+/* ---- Settings ---- */
+.profile-grid { display: grid; grid-template-columns: 140px 1fr; gap: 8px 16px; font-size: 14px; }
+.profile-grid dt { color: var(--muted); }
+
+/* ---- Toasts ---- */
+.toasts { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 8px; z-index: 100; }
+.toast {
+  background: var(--primary); color: #fff; padding: 12px 18px; border-radius: 10px;
+  font-size: 13.5px; box-shadow: 0 8px 24px rgba(0,0,0,.25); max-width: 340px;
+  animation: slidein .2s ease-out;
+}
+.toast.ok { background: var(--accent); }
+.toast.err { background: var(--error); }
+.toast.warn { background: var(--warning); }
+@keyframes slidein { from { transform: translateX(30px); opacity: 0 } to { transform: none; opacity: 1 } }
+
+@media (max-width: 900px) {
+  .phone-layout, .sms-layout { grid-template-columns: 1fr; }
+  .sidebar { width: 64px; }
+  .sidebar-logo, .user-line, .conn-badge span:not(.dot) { display: none; }
+}

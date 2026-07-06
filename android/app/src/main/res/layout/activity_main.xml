@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/device_connected"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/accent"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:text="@string/paired_account"
+            android:textSize="12sp" android:textAllCaps="true" android:textColor="#6B7684" />
+        <TextView android:id="@+id/txtAccount" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:textSize="16sp" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:text="@string/this_device"
+            android:textSize="12sp" android:textAllCaps="true" android:textColor="#6B7684" />
+        <TextView android:id="@+id/txtDevice" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:textSize="16sp" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:text="@string/server"
+            android:textSize="12sp" android:textAllCaps="true" android:textColor="#6B7684" />
+        <TextView android:id="@+id/txtServer" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:textSize="16sp" />
+
+        <TextView android:id="@+id/txtLastSync" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="20dp"
+            android:textSize="14sp" android:textColor="#6B7684" />
+
+        <Button
+            android:id="@+id/btnSync"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/sync_now" />
+
+        <Button
+            android:id="@+id/btnActivity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/view_activity" />
+
+        <Button
+            android:id="@+id/btnUnpair"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/error"
+            android:text="@string/unpair_device" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/server/">
+    <Project Path="server/PhoneLink.Server/PhoneLink.Server.csproj" />
+  </Folder>
+</Solution>

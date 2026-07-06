@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SyncConnect Business Dialer</title>
+<link rel="stylesheet" href="css/app.css">
+<script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+</head>
+<body>
+
+<script>
+// This dashboard must be served by the backend (styles, API and realtime all live there).
+if (location.protocol === "file:") {
+  document.addEventListener("DOMContentLoaded", () => {
+    document.body.innerHTML = '<div style="font-family:Segoe UI,sans-serif;padding:40px;max-width:560px">' +
+      '<h2>Open through the server</h2><p>This page was opened as a local file. Start the backend ' +
+      '(<code>dotnet run</code> in <code>server/PhoneLink.Server</code>) and browse to ' +
+      '<a href="http://localhost:5210">http://localhost:5210</a> instead.</p></div>';
+  });
+}
+</script>
+
+<!-- ============ AUTH SCREEN ============ -->
+<div id="auth-screen" class="auth-screen hidden">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <svg class="brand-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="12" cy="12" r="3.2"/>
+          <circle cx="4.5" cy="5" r="2.2"/><circle cx="19.5" cy="5" r="2.2"/>
+          <circle cx="4.5" cy="19" r="2.2"/><circle cx="19.5" cy="19" r="2.2"/>
+          <path d="M6.3 6.6 9.8 9.9M17.7 6.6 14.2 9.9M6.3 17.4 9.8 14.1M17.7 17.4 14.2 14.1"/>
+        </g>
+      </svg>
+      <span class="brand-pvo">PVO</span><span class="brand-name">SyncConnect</span>
+      <span class="brand-sub">Business Dialer</span>
+    </div>
+
+    <div id="login-form">
+      <h2>Sign in</h2>
+      <label>Email</label>
+      <input type="email" id="login-email" placeholder="you@company.com" autocomplete="username">
+      <label>Password</label>
+      <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password">
+      <div class="form-error" id="login-error"></div>
+      <button class="btn btn-primary btn-block" id="login-btn">Login</button>
+      <p class="auth-switch">No account? <a href="#" id="show-register">Create one</a></p>
+    </div>
+
+    <div id="register-form" class="hidden">
+      <h2>Create account</h2>
+      <label>Full name</label>
+      <input type="text" id="reg-name" placeholder="Jane Smith">
+      <label>Email</label>
+      <input type="email" id="reg-email" placeholder="you@company.com" autocomplete="username">
+      <label>Password (8+ characters)</label>
+      <input type="password" id="reg-password" autocomplete="new-password">
+      <div class="form-error" id="register-error"></div>
+      <button class="btn btn-primary btn-block" id="register-btn">Register</button>
+      <p class="auth-switch">Have an account? <a href="#" id="show-login">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MAIN APP ============ -->
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <svg class="brand-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="12" cy="12" r="3.2"/>
+          <circle cx="4.5" cy="5" r="2.2"/><circle cx="19.5" cy="5" r="2.2"/>
+          <circle cx="4.5" cy="19" r="2.2"/><circle cx="19.5" cy="19" r="2.2"/>
+          <path d="M6.3 6.6 9.8 9.9M17.7 6.6 14.2 9.9M6.3 17.4 9.8 14.1M17.7 17.4 14.2 14.1"/>
+        </g>
+      </svg>
+      <span class="brand-pvo">PVO</span><span class="brand-name">SyncConnect</span>
+    </div>
+    <nav>
+      <a href="#dashboard" data-page="dashboard" class="nav-link">📊 Dashboard</a>
+      <a href="#pair" data-page="pair" class="nav-link">🔗 Pair Device</a>
+      <a href="#phone" data-page="phone" class="nav-link">📱 Phone</a>
+      <a href="#sms" data-page="sms" class="nav-link">💬 SMS</a>
+      <a href="#devices" data-page="devices" class="nav-link">📟 Devices</a>
+      <a href="#settings" data-page="settings" class="nav-link">⚙️ Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="conn-badge" id="phone-status-badge"><span class="dot dot-red"></span> No phone connected</div>
+      <div class="user-line" id="sidebar-user"></div>
+      <button class="btn btn-ghost btn-sm" id="logout-btn">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- Dashboard -->
+    <section id="page-dashboard" class="page">
+      <h1>Dashboard</h1>
+      <div class="cards" id="dash-cards">
+        <div class="card"><div class="card-label">Connected Device</div><div class="card-value" id="dash-device">—</div></div>
+        <div class="card"><div class="card-label">Calls Today</div><div class="card-value" id="dash-calls">0</div></div>
+        <div class="card"><div class="card-label">SMS Sent Today</div><div class="card-value" id="dash-sms">0</div></div>
+        <div class="card"><div class="card-label">Missed Calls</div><div class="card-value" id="dash-missed">0</div></div>
+        <div class="card"><div class="card-label">Last Sync</div><div class="card-value card-value-sm" id="dash-sync">—</div></div>
+      </div>
+      <h2>Recent activity</h2>
+      <div class="panel"><ul class="activity-list" id="dash-activity"><li class="muted">No activity yet.</li></ul></div>
+    </section>
+
+    <!-- Pair Device -->
+    <section id="page-pair" class="page hidden">
+      <h1>Pair Android Phone</h1>
+      <div class="panel pair-panel">
+        <div class="pair-left">
+          <p class="instructions">Open the <strong>SyncConnect companion app</strong> on your Android phone and scan this QR code.</p>
+          <ol class="pair-steps">
+            <li>Install the SyncConnect companion app on your Android phone.</li>
+            <li>Tap <em>Scan QR Code</em> in the app.</li>
+            <li>Point the camera at the QR code.</li>
+            <li>Grant the requested permissions on the phone.</li>
+          </ol>
+          <button class="btn btn-primary" id="gen-qr-btn">Generate QR Code</button>
+          <div class="pair-status" id="pair-status"></div>
+        </div>
+        <div class="pair-right">
+          <div class="qr-box" id="qr-box"><span class="muted">QR code will appear here</span></div>
+          <div class="qr-expiry" id="qr-expiry"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phone -->
+    <section id="page-phone" class="page hidden">
+      <h1>Phone</h1>
+      <div class="phone-layout">
+        <div class="panel dialer-panel">
+          <h2>Dialer</h2>
+          <input type="text" id="dial-number" class="dial-input" placeholder="+1 555 000 0000">
+          <div class="keypad" id="keypad">
+            <button>1</button><button>2</button><button>3</button>
+            <button>4</button><button>5</button><button>6</button>
+            <button>7</button><button>8</button><button>9</button>
+            <button>*</button><button>0</button><button>#</button>
+          </div>
+          <div class="dial-actions">
+            <button class="btn btn-call" id="call-btn">📞 Call</button>
+            <button class="btn btn-ghost" id="dial-clear">⌫</button>
+          </div>
+          <div class="call-status" id="call-status"></div>
+          <h3>Recent commands</h3>
+          <ul class="mini-list" id="recent-calls"></ul>
+        </div>
+        <div class="panel history-panel">
+          <h2>Call History</h2>
+          <div class="filters">
+            <select id="hist-range">
+              <option value="">All time</option>
+              <option value="today">Today</option>
+              <option value="7days">Last 7 days</option>
+            </select>
+            <select id="hist-type">
+              <option value="">All types</option>
+              <option value="incoming">Incoming</option>
+              <option value="outgoing">Outgoing</option>
+              <option value="missed">Missed</option>
+            </select>
+            <input type="text" id="hist-search" placeholder="Search number or name…">
+            <button class="btn btn-sm" id="hist-refresh">Refresh</button>
+          </div>
+          <table class="table" id="hist-table">
+            <thead><tr><th>Date/time</th><th>Number</th><th>Contact</th><th>Type</th><th>Duration</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="muted" id="hist-empty">No call history synced yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SMS -->
+    <section id="page-sms" class="page hidden">
+      <h1>SMS</h1>
+      <div class="sms-layout">
+        <div class="panel">
+          <h2>Send SMS</h2>
+          <label>Recipient number</label>
+          <input type="text" id="sms-number" placeholder="+1 555 000 0000">
+          <label>Message</label>
+          <textarea id="sms-body" rows="5" maxlength="1600" placeholder="Type your message…"></textarea>
+          <div class="char-counter" id="sms-counter">0 / 160 (1 SMS)</div>
+          <button class="btn btn-primary" id="sms-send-btn">Send SMS</button>
+          <div class="call-status" id="sms-status"></div>
+        </div>
+        <div class="panel">
+          <div class="tabs">
+            <button class="tab active" data-tab="inbox">Inbox</button>
+            <button class="tab" data-tab="sent">Sent</button>
+          </div>
+          <div class="filters">
+            <input type="text" id="sms-search" placeholder="Search number or keyword…">
+            <button class="btn btn-sm" id="sms-refresh">Refresh</button>
+          </div>
+          <ul class="sms-list" id="sms-list"></ul>
+          <div class="muted" id="sms-empty">No messages.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Devices -->
+    <section id="page-devices" class="page hidden">
+      <h1>Devices</h1>
+      <div class="panel">
+        <table class="table" id="devices-table">
+          <thead><tr><th>Device</th><th>Phone number</th><th>Status</th><th>Battery</th><th>Network</th><th>Last seen</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="muted" id="devices-empty">No devices paired. Go to <a href="#pair">Pair Device</a>.</div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="page-settings" class="page hidden">
+      <h1>Settings</h1>
+      <div class="panel">
+        <h2>Profile</h2>
+        <div class="profile-grid" id="profile-info"></div>
+      </div>
+      <div class="panel">
+        <h2>Security &amp; audit log</h2>
+        <p class="muted">Every call and SMS command is recorded for auditing.</p>
+        <table class="table" id="audit-table">
+          <thead><tr><th>Time</th><th>Action</th><th>Details</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="toasts" class="toasts"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

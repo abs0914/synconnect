@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SyncConnect Companion</string>
+    <string name="welcome_subtitle">Business calling and SMS from your web dashboard, through this phone\'s SIM.</string>
+    <string name="scan_qr_code">Scan QR Code</string>
+    <string name="welcome_hint">Sign in to the SyncConnect web dashboard on your computer, open "Pair Device", then scan the QR code.</string>
+
+    <string name="permissions_title">Permissions needed</string>
+    <string name="permissions_intro">SyncConnect Companion turns this phone into the calling and SMS gateway for your business dashboard. Once paired, the dashboard can place calls and send SMS through this phone. Nothing is hidden — every command shows a notification on this phone.</string>
+    <string name="permissions_list">• Camera — scan the pairing QR code\n• Phone — place calls requested from the dashboard\n• Send SMS — send messages requested from the dashboard\n• Read SMS — sync your inbox to the dashboard\n• Call log — sync call history to the dashboard\n• Contacts (optional) — show contact names in the dashboard\n• Notifications — show you every command this phone receives</string>
+    <string name="permissions_transparency">You can revoke any permission in Android Settings at any time. Features that lose their permission are skipped, never faked.</string>
+    <string name="grant_and_scan">Grant permissions &amp; scan QR</string>
+
+    <string name="device_connected">Device Connected</string>
+    <string name="paired_account">Paired account</string>
+    <string name="this_device">This device</string>
+    <string name="server">Server</string>
+    <string name="sync_now">Sync Now</string>
+    <string name="view_activity">View Activity</string>
+    <string name="unpair_device">Unpair Device</string>
+    <string name="recent_activity">Recent Activity</string>
+</resources>

@@ -1,0 +1,31 @@
+# .NET
+bin/
+obj/
+publish/
+*.user
+
+# Local database
+*.db
+*.db-shm
+*.db-wal
+
+# Secrets
+.env
+
+# Android / Gradle
+android/.gradle/
+android/local.properties
+android/build/
+android/app/build/
+android/.idea/
+android/*.iml
+android/app/*.iml
+*.keystore
+*.jks
+
+# IDE
+.vs/
+.idea/
+
+# Local screenshots
+index-screenshot.png
